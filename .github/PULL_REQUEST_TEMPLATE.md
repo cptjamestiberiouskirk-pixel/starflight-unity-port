@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] One focused change on its own branch from `master`, using a conventional commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `ci:`)
+- [ ] One focused change on its own branch from `master`, using a clear commit title (e.g., `feat(planets): ...`, `fix(probe): ...`, or `docs: ...`)
 - [ ] Added an entry under `## [Unreleased]` in `CHANGELOG.md` (and updated `README.md` if adding a player-visible feature)
 - [ ] Matches the style of edited files, uses explicit `!= null` checks on `UnityEngine.Object`, and keeps defensive guards on bounds, division, and loops
 - [ ] Preserves original 1986 *Starflight* data and documented rules (no unapproved draft-only or custom balance changes)
