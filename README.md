@@ -20,7 +20,7 @@
 
 | [![A planet seen from orbit, with the System Map and the ship's console](docs/images/orbit.jpg)](docs/images/orbit.jpg) | [![The Starport, where the astronaut walks between the rooms](docs/images/starport.jpg)](docs/images/starport.jpg) | [![Ship Configuration, where the ship is outfitted](docs/images/ship-configuration.jpg)](docs/images/ship-configuration.jpg) |
 | :---: | :---: | :---: |
-| **Orbital Survey & Bridge Console**<br><sub>3D planet lit by its star, realistic System Map, and officer console</sub> | **Interstel Starport**<br><sub>Walkable station concourse connecting Operations and five departments</sub> | **Ship Configuration**<br><sub>Outfit modular cargo pods, engines, shields, armor, missiles, and lasers</sub> |
+| **Orbit and Console**<br><sub>A planet seen from orbit, with the System Map and the ship's console</sub> | **The Starport**<br><sub>The Starport, where the astronaut walks between the rooms</sub> | **Ship Configuration**<br><sub>Ship Configuration, where the ship is outfitted</sub> |
 
 *Starflight* was one of the first games to hand players an entire galaxy and simply let them loose in it. This project brings it back in full: recruit a crew, outfit your starship and set out across 270 star systems and 811 planets. Mine worlds for minerals, catalogue strange lifeforms, talk (or fight) your way past the races that share the galaxy, and find out why the stars are flaring before Arth's own sun does the same.
 
@@ -53,10 +53,10 @@ The **[Player's Manual](docs/MANUAL.md)** covers everything you need: the story,
 
 | Action | Keys | Context |
 |---|---|---|
-| Move and steer (8 directions) | Arrow keys with `Home`, `Page Up`, `End` and `Page Down`, or the numeric keypad | Starport astronaut, starship flight, and terrain vehicle |
-| Select a console button | `Up` and `Down` | Bridge console, Starport menus, and dialogue prompts |
-| Use it, confirm, stop | `Enter` (Return or numpad Enter) | Activate selected console action, confirm input, or halt flight |
-| Pause: save slots, color schemes, quit | `Escape` | Opens save slots (`Copy` across 5 slots), 15 UI color schemes, ground detail, and quit |
+| Move and steer (8 directions) | Arrow keys with `Home`, `Page Up`, `End` and `Page Down`, or numeric keypad | Starport astronaut, ship flight, and terrain vehicle |
+| Select a console button | `Up` and `Down` | Console, Starport rooms, and dialogue menus |
+| Use it, confirm, stop | `Enter` (Return or numpad Enter) | Use the selected button, confirm, or stop the ship |
+| Pause: save slots, color schemes, quit | `Escape` | Save slots (Copy across 5 slots), 15 color schemes, ground detail, and quit |
 
 The game saves automatically. On the Escape panel, **Copy** keeps a spare copy of your game in another of the five save slots.
 
@@ -67,9 +67,9 @@ New to *Starflight*? Read the notices in Operations, create and assign a crew of
 | Milestone / Verification | Coverage | Notes |
 |---|---|---|
 | **Phases 0 to 7 Parity Roadmap** | **59 / 59** done or decided | Side-by-side comparison of every screen against the 1986 original (`Research/Screen comparison.md`) |
-| **Phase 8 Shipped-Code Audit** | **37 / 37** built | Exact behaviors recovered from the shipped 1986 game's code |
+| **Phase 8 Shipped-Code Reading** | **37 / 37** built | Exact behaviors recovered from reading the shipped 1986 game's code |
 | **Total Roadmap Completion** | **96 / 96** roadmap items | See [ROADMAP.md](ROADMAP.md) for phase breakdown and design rulings |
-| **Headless Play-Mode Probe** | **276 scenarios / 1,513 checks** | Plus an automated playthrough from a new game all the way to the ending and Interstel's bonus |
+| **Headless Play-Mode Probe** | **276 scenarios / 1,513 checks** | Includes an automated playthrough from a new game through to the win and Interstel's bonus |
 
 The whole game is playable, from a new game to the ending. Every item of the first seven phases of the [roadmap to parity with the original](ROADMAP.md) is done or decided (59 of 59), and every screen has been compared side by side with the original's. A reading of the shipped game's own code in October 2026 found 37 more of its behaviours to build (Phase 8), and all 37 are built.
 
@@ -89,10 +89,10 @@ The full history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## 🔭 Features and internals
 
-Explore the technical architecture, visual and audio upgrades, ship and lifeform asset pipelines, UI theme system, and the complete 1.4.0 feature inventory in the sections below.
+Expand any section below for planet rendering, combat and ship models, UI color schemes, project layout and the full 1.4.0 feature list:
 
 <details>
-<summary><strong>🪐 Planets &amp; Rendering</strong> (3D suns, natural planets, ground detail, orbital survey, and deterministic generation)</summary>
+<summary><strong>🪐 Planets and rendering</strong> (3D planets, ground detail, and orbital survey)</summary>
 
 ### Planet rendering
 
@@ -117,7 +117,7 @@ Planets are rendered at runtime from the original game's data through a **determ
 </details>
 
 <details>
-<summary><strong>⚔️ Combat &amp; Alien AI</strong> (Tactical combat, orbital encounters, 3D vessels, lifeforms, and custom audio)</summary>
+<summary><strong>⚔️ Combat, aliens and ships</strong> (tactical combat, 3D vessels, and custom audio)</summary>
 
 ### Flight, combat, economy, and audio
 
@@ -149,7 +149,7 @@ Planets are rendered at runtime from the original game's data through a **determ
 </details>
 
 <details>
-<summary><strong>🎨 UI Kit &amp; 15 Color Schemes</strong> (Figma sci-fi console, dark/light themes, EGA palettes, and System Map)</summary>
+<summary><strong>🎨 UI kit and 15 color schemes</strong> (console UI, themes, and System Map)</summary>
 
 - **Modern UI kit**: the ship's console, the Starport rooms and the save game panel use a sci-fi UI kit designed in Figma, set in Orbitron, Rajdhani and Share Tech Mono. The console shows an icon for whoever is in charge (each officer, the terrain vehicle, the ship's logo on the bridge). In encounters a bracket marks the targeted alien ship with its range, or its shields once the encounter turns hostile. In hyperspace the visible star systems show their coordinates, in a star system the planets show their orbit and surface, and the viewport's frame names the ship's location. Colors, text styles and sprites all live in one theme (`Resources/UI Kit Theme`), and each element takes its look from a role (`UIKitStyle`).
 - **Sci-fi buttons**: every selectable action is a sci-fi button with two clipped corners and a thin frame in the kit's accent color, lit when selected. The console's menu rows, the Starport and save panel buttons and the Yes and No of alien questions all share the style, in both dark and light modes.
@@ -159,9 +159,9 @@ Planets are rendered at runtime from the original game's data through a **determ
 </details>
 
 <details>
-<summary><strong>🏗️ Architecture &amp; Project Structure</strong> (Unity 6 internals, Input System, crash-safe JSON saves, and Assets layout)</summary>
+<summary><strong>🏗️ Project structure and architecture</strong> (Unity 6 setup, Input System, and JSON saves)</summary>
 
-### Under the hood
+### Unity 6 setup
 
 The port runs on **Unity 6 (6000.3.13f1)** and has been modernized throughout:
 
@@ -206,7 +206,7 @@ Assets/
 </details>
 
 <details>
-<summary><strong>🎯 Complete 1.4.0 Spoiler Feature List</strong> (Spoiler warning: names secrets, artifacts, and the ending)</summary>
+<summary><strong>🎯 Full feature list for version 1.4.0</strong> (spoiler warning: names secrets, artifacts, and ending)</summary>
 
 **Spoiler warning.** This list names the game's secrets, its artifacts and its ending. Skip it if you'd rather discover them yourself.
 
@@ -311,7 +311,7 @@ Use **File > Build Profiles > Windows > Build**, or run this from a shell (with 
 Leave the `Starflight_BurstDebugInformation_DoNotShip` folder out of anything you distribute. A build can leave baked lighting files in `Assets/Scenes/Starport/` (`LightingData.asset`, lightmaps, reflection probes); don't commit them.
 
 <details>
-<summary><strong>🧪 Continuous Integration, Local Testing &amp; Optional AI Prototype</strong> (GameCI, HeadlessProbe, WindowsSandbox, and Semantic Kernel)</summary>
+<summary><strong>🧪 Automated testing, sandbox builds and prototype AI</strong> (GameCI, HeadlessProbe, and Windows Sandbox)</summary>
 
 ### Continuous integration
 Every pull request and every push to `master` runs a headless Unity compile check (`.github/workflows/compile-check.yml`, via [GameCI](https://game.ci)). It needs repository secrets under **Settings > Secrets and variables > Actions**: `UNITY_EMAIL` and `UNITY_PASSWORD`, plus either `UNITY_SERIAL` (a Pro or Student plan serial number) or `UNITY_LICENSE` (Personal plan: the contents of `Unity_lic.ulf` after activating in Unity Hub; `UnityEntitlementLicense.xml` is a different format and won't work). See the [GameCI activation guide](https://game.ci/docs/github/activation). To test a different editor version before upgrading, run the workflow manually from the **Actions** tab and enter a `unityVersion`.
