@@ -4,7 +4,7 @@
 
 # Starflight: The Remaking of a Legend
 
-**A complete, faithful remake of the 1986 space exploration classic *Starflight*, rebuilt from the ground up in Unity 6.**
+**A complete remake of the 1986 space exploration game *Starflight* in Unity 6, using the original galaxy data and rules.**
 
 [![Latest release](https://img.shields.io/github/v/release/cptjamestiberiouskirk-pixel/starflight-unity-port?label=download)](https://github.com/cptjamestiberiouskirk-pixel/starflight-unity-port/releases/latest)
 ![Platform: Windows 64-bit](https://img.shields.io/badge/Platform-Windows%2064--bit-blue)
@@ -78,7 +78,7 @@ New to *Starflight*? Read the notices in Operations, create and assign a crew of
 
 ## 🔭 Features and internals
 
-Four screens below show what the port is made of. Each one is built from renders already in this repository (`docs/images/` and the `previews/` folders under `DevTools/`), and the color swatches on screen 3 are read from the game's own theme assets. The full spoiler list of 1.4.0 features is at the end of this section.
+The sections below walk through the planets, ships, UI color schemes, and flight/combat rules, with the full spoiler list of 1.4.0 features at the end.
 
 ### 1. Planets and rendering
 
@@ -334,15 +334,9 @@ Assets/
 | **Total Roadmap Completion** | **96 / 96** roadmap items | See [ROADMAP.md](ROADMAP.md) for phase breakdown and design rulings |
 | **Headless Play-Mode Probe** | **276 scenarios / 1,513 checks** | Includes an automated playthrough from a new game through to the win and Interstel's bonus |
 
-The whole game is playable, from a new game to the ending. Every item of the first seven phases of the [roadmap to parity with the original](ROADMAP.md) is done or decided (59 of 59), and every screen has been compared side by side with the original's. A reading of the shipped game's own code in October 2026 found 37 more of its behaviours to build (Phase 8), and all 37 are built.
+The whole game is playable, from a new game to the ending. Every item of Phases 0 to 7 in [ROADMAP.md](ROADMAP.md) is done or decided (59 of 59), and every screen has been compared side by side with the original's (`Research/Screen comparison.md`), the UI kit included. Reading the shipped 1986 game's own code in October 2026 turned up 37 more behaviors to build (Phase 8), and all 37 are built. Its last two open items, encounter speeds and alien distress calls, were measured directly in the original game.
 
-Every change is compile-checked in CI and exercised by a headless test harness that plays the real game scenes: 276 scenarios with 1,513 checks, all passing on this release, plus an automated playthrough that plays a new game all the way to the ending and Interstel's bonus.
-
-### 📊 Completion: 96 of 96 roadmap items
-
-Every item of Phases 0 to 7 in [ROADMAP.md](ROADMAP.md) is done or decided, and so is every item in the screen-by-screen comparison with the original (`Research/Screen comparison.md`), the UI kit included. All 37 items of Phase 8, the reading of the shipped game's code, are built. The headless test harness covers every one of them, and its playthrough plays a new game through to the win. A full playthrough of 1.0.0 by hand is still to come.
-
-Nothing is open from the comparison with the original's code: its last two items, the speeds in an encounter and the aliens' distress calls, were measured in the original game.
+Every change is compile-checked in CI and exercised by a headless test harness that plays the real game scenes: 276 scenarios with 1,513 checks on the 1.4.0 release (307 scenarios on `master`), plus an automated playthrough that plays a new game all the way to the ending and Interstel's bonus. A full playthrough of 1.0.0 by hand is still to come.
 
 The known differences from the original are listed at the end of the [manual](docs/MANUAL.md#13-this-port-and-the-1986-original). The biggest one is by design: the ship's speed follows its engines, where every ship in the original flew at the same speed. Found a bug? Please [open an issue](https://github.com/cptjamestiberiouskirk-pixel/starflight-unity-port/issues).
 
