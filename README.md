@@ -18,6 +18,8 @@
 
 ---
 
+<p align="center"><img src="docs/hero-showcase.webp" alt="Animated preview of Starflight: The Remaking of a Legend in Unity 6 showing GPU NaturalPlanet renders, starlight and orbit paths, 3D Arth ship, alien fleets, 15 artifacts, 17 lifeforms, and the live dark and light UI color scheme switcher" width="880" /></p>
+
 | [![A planet seen from orbit, with the System Map and the ship's console](docs/images/orbit.jpg)](docs/images/orbit.jpg) | [![The Starport, where the astronaut walks between the rooms](docs/images/starport.jpg)](docs/images/starport.jpg) | [![Ship Configuration, where the ship is outfitted](docs/images/ship-configuration.jpg)](docs/images/ship-configuration.jpg) |
 | :---: | :---: | :---: |
 | **Orbit and Console**<br><sub>A planet seen from orbit, with the System Map and the ship's console</sub> | **The Starport**<br><sub>The Starport, where the astronaut walks between the rooms</sub> | **Ship Configuration**<br><sub>Ship Configuration, where the ship is outfitted</sub> |
