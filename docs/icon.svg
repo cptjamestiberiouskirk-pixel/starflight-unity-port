@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Starflight Arth Starship Icon">
+  <title>Starflight: The Remaking of a Legend - Arth Starship Emblem</title>
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#071019"/>
@@ -11,30 +12,106 @@
       <stop offset="100%" stop-color="#9fb3c8"/>
     </linearGradient>
     <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#55ffff"/>
-      <stop offset="100%" stop-color="#00a8c6"/>
+      <stop offset="0%" stop-color="#7ff9ff"/>
+      <stop offset="45%" stop-color="#3de6ff"/>
+      <stop offset="100%" stop-color="#0088a8" stop-opacity="0.15"/>
     </linearGradient>
+    <radialGradient id="thrusterHalo" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#55ffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#00a8c6" stop-opacity="0"/>
+    </radialGradient>
   </defs>
+
+  <style>
+    @keyframes orbitRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes shieldPulse {
+      0%, 100% { stroke-opacity: 0.62; fill-opacity: 0.05; }
+      50% { stroke-opacity: 0.95; fill-opacity: 0.11; }
+    }
+    @keyframes plumePulse {
+      0%, 100% { transform: scaleY(0.92); opacity: 0.86; }
+      50% { transform: scaleY(1.14); opacity: 1; }
+    }
+    @keyframes starFlareA {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes starFlareB {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes bridgeGlow {
+      0%, 100% { fill: #38bdf8; }
+      50% { fill: #7ff3ff; }
+    }
+
+    .orbit-group {
+      transform-origin: 64px 64px;
+      animation: orbitRing 26s linear infinite;
+    }
+    .shield-shell {
+      animation: shieldPulse 4.2s ease-in-out infinite;
+    }
+    .plume-left {
+      transform-origin: 48px 98px;
+      animation: plumePulse 1.6s ease-in-out infinite;
+    }
+    .plume-right {
+      transform-origin: 80px 98px;
+      animation: plumePulse 1.6s ease-in-out infinite 0.25s;
+    }
+    .star-flare {
+      transform-origin: 24px 28px;
+      animation: starFlareA 3.8s ease-in-out infinite;
+    }
+    .star-twinkle-1 { animation: starFlareB 3.1s ease-in-out infinite; }
+    .star-twinkle-2 { animation: starFlareB 4.4s ease-in-out infinite 1.2s; }
+    .bridge-arc { animation: bridgeGlow 3.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-group, .shield-shell, .plume-left, .plume-right,
+      .star-flare, .star-twinkle-1, .star-twinkle-2, .bridge-arc {
+        animation: none !important;
+      }
+    }
+  </style>
 
   <!-- UI Kit clipped-corner sci-fi frame -->
   <polygon points="18,4 110,4 124,18 124,110 110,124 18,124 4,110 4,18" fill="url(#bgGrad)" stroke="#00d8e6" stroke-width="2.5"/>
   <polygon points="21,9 107,9 119,21 119,107 107,119 21,119 9,107 9,21" fill="none" stroke="#164e63" stroke-width="1"/>
 
-  <!-- Subtle orbital EGA grid & stars -->
-  <circle cx="64" cy="64" r="44" fill="none" stroke="#133a4b" stroke-width="1" stroke-dasharray="4 4"/>
-  <circle cx="24" cy="28" r="1.3" fill="#55ffff"/>
-  <circle cx="104" cy="24" r="1.1" fill="#f8fafc"/>
-  <circle cx="106" cy="96" r="1.4" fill="#ffb020"/>
+  <!-- Subtle rotating orbital ring & sensor marker -->
+  <g class="orbit-group">
+    <circle cx="64" cy="64" r="44" fill="none" stroke="#15465b" stroke-width="1.1" stroke-dasharray="4 4"/>
+    <circle cx="64" cy="20" r="2.1" fill="#3de6ff"/>
+    <circle cx="64" cy="20" r="4.2" fill="#3de6ff" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Starfield & calm 4-point starflare -->
+  <g class="star-flare">
+    <line x1="20" y1="28" x2="28" y2="28" stroke="#7ff9ff" stroke-width="1.1" stroke-linecap="round"/>
+    <line x1="24" y1="24" x2="24" y2="32" stroke="#7ff9ff" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="24" cy="28" r="1.5" fill="#ffffff"/>
+  </g>
+  <circle class="star-twinkle-1" cx="104" cy="24" r="1.2" fill="#f8fafc"/>
+  <circle class="star-twinkle-2" cx="106" cy="96" r="1.5" fill="#ffb020"/>
   <circle cx="22" cy="94" r="1.1" fill="#cbd5e1"/>
-  <circle cx="36" cy="52" r="0.9" fill="#67e8f9"/>
-  <circle cx="93" cy="50" r="1.0" fill="#f8fafc"/>
+  <circle class="star-twinkle-2" cx="36" cy="52" r="0.95" fill="#67e8f9"/>
+  <circle class="star-twinkle-1" cx="93" cy="50" r="1.05" fill="#f8fafc"/>
 
-  <!-- Shield contour around Arth Starship (classic crimson-amber EGA/UI-Kit accent) -->
-  <path d="M64,14 C79,14 96,46 98,86 C98,98 91,105 80,105 L48,105 C37,105 30,98 30,86 C32,46 49,14 64,14 Z" fill="#ef4444" fill-opacity="0.06" stroke="#ef4444" stroke-opacity="0.7" stroke-width="1.6"/>
+  <!-- Shield contour around Arth Starship -->
+  <path class="shield-shell" d="M64,14 C79,14 96,46 98,86 C98,98 91,105 80,105 L48,105 C37,105 30,98 30,86 C32,46 49,14 64,14 Z" fill="#ef4444" fill-opacity="0.06" stroke="#ef4444" stroke-opacity="0.72" stroke-width="1.6"/>
 
-  <!-- Engine exhaust plumes (EGA bright cyan) -->
-  <polygon points="44,98 48,113 52,98" fill="url(#cyanGlow)" opacity="0.95"/>
-  <polygon points="76,98 80,113 84,98" fill="url(#cyanGlow)" opacity="0.95"/>
+  <!-- Engine exhaust thruster glow & plumes -->
+  <ellipse class="plume-left" cx="48" cy="105" rx="7" ry="11" fill="url(#thrusterHalo)"/>
+  <ellipse class="plume-right" cx="80" cy="105" rx="7" ry="11" fill="url(#thrusterHalo)"/>
+  <polygon class="plume-left" points="43.5,98 48,115 52.5,98" fill="url(#cyanGlow)"/>
+  <polygon class="plume-left" points="45.8,98 48,108 50.2,98" fill="#e0ffff"/>
+  <polygon class="plume-right" points="75.5,98 80,115 84.5,98" fill="url(#cyanGlow)"/>
+  <polygon class="plume-right" points="77.8,98 80,108 82.2,98" fill="#e0ffff"/>
 
   <!-- Outboard weapon pods -->
   <rect x="34" y="79" width="7" height="12" rx="1" fill="#94a3b8" stroke="#1e293b" stroke-width="1.2"/>
@@ -51,7 +128,6 @@
   <!-- Central engineering section & spine with cargo pods -->
   <rect x="52" y="66" width="24" height="18" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/>
   <rect x="59" y="39" width="10" height="31" fill="url(#hullLight)" stroke="#1e293b" stroke-width="1.4"/>
-  <!-- Modular cargo pods along spine -->
   <g fill="#94a3b8" stroke="#1e293b" stroke-width="1">
     <rect x="54" y="43" width="4.5" height="5"/>
     <rect x="54" y="50" width="4.5" height="5"/>
@@ -63,8 +139,7 @@
 
   <!-- Forward octagonal command module (ISS Arth saucer) -->
   <polygon points="58,20 70,20 78,28 78,38 70,44 58,44 50,38 50,28" fill="url(#hullLight)" stroke="#1e293b" stroke-width="1.5"/>
-  <!-- Bridge viewport arc -->
-  <path d="M57,26 L71,26 L73,31 L69,31 L68,29 L60,29 L59,31 L55,31 Z" fill="#38bdf8"/>
+  <path class="bridge-arc" d="M57,26 L71,26 L73,31 L69,31 L68,29 L60,29 L59,31 L55,31 Z" fill="#38bdf8"/>
 
   <!-- Gold Interstel pip on central hull -->
   <path d="M59,72 L69,72 L71,74 L71,75.5 L68.5,75.5 L68.5,74 L66.5,74 L66.5,78 L68.5,78 L68.5,76.5 L71,76.5 L71,78 L69,80 L59,80 L57,78 L57,76.5 L59.5,76.5 L59.5,78 L61.5,78 L61.5,74 L59.5,74 L59.5,75.5 L57,75.5 L57,74 Z" fill="#ffb020"/>

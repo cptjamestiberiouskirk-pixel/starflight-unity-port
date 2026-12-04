@@ -6,11 +6,11 @@
 
 **A complete remake of the 1986 space exploration game *Starflight* in Unity 6, using the original galaxy data and rules.**
 
-[![Latest release](https://img.shields.io/github/v/release/cptjamestiberiouskirk-pixel/starflight-unity-port?label=download)](https://github.com/cptjamestiberiouskirk-pixel/starflight-unity-port/releases/latest)
-![Platform: Windows 64-bit](https://img.shields.io/badge/Platform-Windows%2064--bit-blue)
-![Unity 6](https://img.shields.io/badge/Unity-6000.3-blue.svg)
+[![Latest release](docs/badges/download-v1.4.0.svg)](https://github.com/cptjamestiberiouskirk-pixel/starflight-unity-port/releases/latest)
+![Platform: Windows 64-bit](docs/badges/platform-win64.svg)
+![Unity 6](docs/badges/unity-6000.3.svg)
 [![Compile check](https://github.com/cptjamestiberiouskirk-pixel/starflight-unity-port/actions/workflows/compile-check.yml/badge.svg)](https://github.com/cptjamestiberiouskirk-pixel/starflight-unity-port/actions/workflows/compile-check.yml)
-[![License: Unlicense](https://img.shields.io/badge/License-Unlicense-lightgrey.svg)](LICENSE)
+[![License: Unlicense](docs/badges/license-unlicense.svg)](LICENSE)
 
 [**Download & Play**](#-download-and-play) · [**How to Play**](#-how-to-play) · [**Features**](#-features-and-internals) · [**Architecture**](#-architecture) · [**Status (96/96)**](#-status-version-140) · [**Build from Source**](#-build-from-source) · [**Credits**](#-credits)
 
@@ -20,7 +20,7 @@
 
 <p align="center"><img src="docs/hero-showcase.webp" alt="Animated preview of Starflight: The Remaking of a Legend in Unity 6 showing GPU NaturalPlanet renders, starlight and orbit paths, 3D Arth ship, alien fleets, 15 artifacts, 17 lifeforms, and the live dark and light UI color scheme switcher" width="880" /></p>
 
-| [![A planet seen from orbit, with the System Map and the ship's console](docs/images/orbit.jpg)](docs/images/orbit.jpg) | [![The Starport, where the astronaut walks between the rooms](docs/images/starport.jpg)](docs/images/starport.jpg) | [![Ship Configuration, where the ship is outfitted](docs/images/ship-configuration.jpg)](docs/images/ship-configuration.jpg) |
+| [![A planet seen from orbit, with the System Map and the ship's console](docs/images/orbit-anim.webp)](docs/images/orbit.jpg) | [![The Starport, where the astronaut walks between the rooms](docs/images/starport-anim.webp)](docs/images/starport.jpg) | [![Ship Configuration, where the ship is outfitted](docs/images/ship-configuration-anim.webp)](docs/images/ship-configuration.jpg) |
 | :---: | :---: | :---: |
 | **Orbit and Console**<br><sub>A planet seen from orbit, with the System Map and the ship's console</sub> | **The Starport**<br><sub>The Starport, where the astronaut walks between the rooms</sub> | **Ship Configuration**<br><sub>Ship Configuration, where the ship is outfitted</sub> |
 
@@ -85,7 +85,7 @@ The sections below walk through the planets, ships, UI color schemes, and flight
 ### 1. Planets and rendering
 
 <div align="center">
-  <img src="docs/screen-1-galaxy-and-planets.png" alt="A natural-color planet in orbit beside the realistic System Map and the console, the System Map before and after for two star systems, and notes on the 1986 planet data, the NaturalPlanet shaders, ground detail levels and the survey from orbit" width="880">
+  <img src="docs/screen-1-galaxy-and-planets.webp" alt="Animated showcase of a natural-color planet in orbit beside the realistic System Map and the console, the System Map before and after for two star systems, and notes on the 1986 planet data, the NaturalPlanet shaders, ground detail levels and the survey from orbit" width="880">
   <p><em>270 star systems and 811 planets from the 1986 data, drawn with GPU shaders and surveyed from orbit.</em></p>
 </div>
 
@@ -111,7 +111,7 @@ Planetary visuals, terrain, and survey:
 ### 2. Ships, aliens and lifeforms
 
 <div align="center">
-  <img src="docs/screen-2-fleet-aliens-and-props.png" alt="Review sheets of the Arth ship beside the 1986 Ship Configuration screen, a 1986 Thrynn sensor picture beside its trace, the Spemin ships beside their 1986 sensor screens, the 15 artifacts, the 17 lifeform models, the five ancient ruins and the terrain vehicle" width="880">
+  <img src="docs/screen-2-fleet-aliens-and-props.webp" alt="Animated review sheets of the Arth ship beside the 1986 Ship Configuration screen, a 1986 Thrynn sensor picture beside its trace, the Spemin, Thrynn and Veloxi ships beside their 1986 sensor screens, the 15 artifacts, the 17 lifeform models, the five ancient ruins and the terrain vehicle" width="880">
   <p><em>Every vessel in the game data is a textured model sized by STRINFO, next to the 1986 picture it was based on.</em></p>
 </div>
 
@@ -142,7 +142,7 @@ Planetary visuals, terrain, and survey:
 ### 3. UI kit and 15 color schemes
 
 <div align="center">
-  <img src="docs/screen-3-starport-and-15-themes.png" alt="The Starport's Operations room and the Ship Configuration screen beside cards for all 15 color schemes, each with a dark and a light panel, two sci-fi buttons and swatches of the accent, text, status and sensor window colors" width="880">
+  <img src="docs/screen-3-starport-and-15-themes.webp" alt="Animated showcase of the Starport's Operations room and the Ship Configuration screen beside cards for all 15 color schemes, cycling the active scheme across dark and light sci-fi buttons and swatches of the accent, text, status and sensor window colors" width="880">
   <p><em>The Starport and Ship Configuration, with every color scheme in its dark and light mode as the game's theme assets define it.</em></p>
 </div>
 
@@ -243,34 +243,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the detailed version history.
 
 The data and the rules come from the 1986 game, and Unity 6 runs them with new 3D views, models, UI and sound. Every change then goes through the CI compile check and the headless play-mode probe.
 
-```mermaid
-flowchart TD
-    Data["1986 Starflight data tables: 270 star systems, 811 planets, prices, dialogue"]
-    Rules["Rules recovered from the shipped 1986 code: combat, comms, lifeforms, weather"]
-
-    subgraph Runtime["Unity 6 runtime (6000.3.13f1)"]
-        GameData["GameData (GD_*) read-only, PlayerData (PD_*) saved through ISaveSystem"]
-        Planets["PlanetGenerator with PG_* filters, plus the experimental Burst TerrainJob"]
-        Shaders["NaturalPlanet and the Natural shaders: seas, sky, clouds, lava, gas giants"]
-        Models["3D models: modular Arth ship, every alien vessel, ruins, artifacts, 17 lifeforms"]
-        UIKit["UI kit: UIKitStyle roles over 15 color schemes, dark and light"]
-    end
-
-    Loops["Game loops: Starport, flight and encounters, orbit and survey, terrain vehicle"]
-    Probe["Headless play-mode probe: 276 scenarios, 1,513 checks on 1.4.0 (307 scenarios on master), a playthrough to the win"]
-    CI["CI compile check (GameCI) on every pull request and push to master"]
-
-    Data --> GameData
-    Data --> Planets
-    Planets --> Shaders
-    Rules --> Loops
-    GameData --> Loops
-    Shaders --> Loops
-    Models --> Loops
-    UIKit --> Loops
-    Loops --> Probe
-    Loops --> CI
-```
+<p align="center"><img src="docs/architecture-flow.svg" width="880" alt="Animated architecture diagram showing the 1986 Starflight data tables and shipped overlay rules flowing into the five Unity 6 runtime subsystems, the Spaceflight and Starport location state machine, the headless play-mode probe and the GameCI compile check" /></p>
 
 - **Scenes**: `Persistent` holds the managers that live for the whole game (`DataController`, `SoundController` and the rest); `Intro`, `Starport` and `Spaceflight` each load `Persistent` first. Inside `Spaceflight`, the ship's location (docking bay, star system, hyperspace, orbit, planetside, encounter) picks which view is shown, and every change of location saves the game.
 - **Planets**: `PlanetGenerator` loads a planet's `Resources/Planets/<id>.bytes` and runs its filters (craters, albedo, normals, water mask) to make the planet's maps, and the `Natural` shaders draw from those maps on the graphics card. The Burst `TerrainJob` belongs to an experimental path beside it.
@@ -325,7 +298,7 @@ Assets/
 ## ✅ Status: version 1.4.0
 
 <div align="center">
-  <img src="docs/screen-4-parity-and-probe.png" alt="59 of 59 items of Phases 0 to 7, 37 of 37 Phase 8 items, 96 of 96 roadmap items, 276 scenarios and 1,513 checks, with the roadmap phases, Phase 8 items and the decompiled overlays they came from, and the headless probe's commands and log lines" width="880">
+  <img src="docs/screen-4-parity-and-probe.webp" alt="Animated status showcase of 59 of 59 items of Phases 0 to 7, 37 of 37 Phase 8 items, 96 of 96 roadmap items, 276 scenarios and 1,513 checks on 1.4.0 and 307 scenarios on master, with the roadmap phases, Phase 8 decompiled overlays and live headless probe scenario checks" width="880">
   <p><em>Every roadmap item is done or decided, and the headless probe plays the real game scenes to check them.</em></p>
 </div>
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="20" viewBox="0 0 112 20" role="img" aria-label="Unity: 6000.3">
+  <title>Unity: 6000.3</title>
+  <clipPath id="c">
+    <rect width="112" height="20" rx="3"/>
+  </clipPath>
+  <g clip-path="url(#c)">
+    <rect width="60" height="20" fill="#1e293b"/>
+    <rect x="60" width="52" height="20" fill="#2563eb"/>
+  </g>
+  <rect x="0.5" y="0.5" width="111" height="19" rx="2.5" fill="none" stroke="#ffffff" stroke-opacity="0.15"/>
+  <g transform="translate(7, 4) scale(0.750)" color="#ffffff"><path d="M8 1.6L13.6 4.8V11.2L8 14.4L2.4 11.2V4.8L8 1.6ZM8 3.5L4.3 5.6L8 7.7L11.7 5.6L8 3.5ZM3.8 6.9V10.4L7.2 12.4V8.9L3.8 6.9ZM12.2 6.9L8.8 8.9V12.4L12.2 10.4V6.9Z" fill="currentColor"/></g>
+  <text x="38.0" y="14" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, DejaVu Sans, sans-serif" font-size="11" font-weight="500" letter-spacing="0.2">Unity</text>
+  <text x="86.0" y="14" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, DejaVu Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="0.2">6000.3</text>
+</svg>
